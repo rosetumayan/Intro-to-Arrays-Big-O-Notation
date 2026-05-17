@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA in C# | Week 1, Session 1: Big O & Arrays</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Increase base font size for better readability */
+            font-size: 1.1rem; 
+        }
+        .code-keyword { color: #569cd6; }
+        .code-type { color: #4ec9b0; }
+        .code-string { color: #d69d85; }
+        .code-comment { color: #6a9955; }
+        .code-number { color: #b5cea8; }
+
+        details > summary {
+            cursor: pointer;
+            padding: 1rem;
+            background-color: #374151;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: #f3f4f6;
+            transition: background-color 0.2s;
+        }
+        details > summary:hover {
+            background-color: #4b5563;
+        }
+        details > div {
+            padding: 1rem;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+        details[open] > summary {
+             border-radius: 0.5rem 0.5rem 0 0;
+        }
+
+        /* Presentation Styles */
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 flex flex-col min-h-screen justify-center items-center p-4">
+
+    <!-- Increased max-width and padding for a larger presentation area -->
+    <main class="w-full max-w-6xl bg-gray-800/50 border border-gray-700 rounded-2xl shadow-2xl overflow-hidden">
+        <div id="presentation-container" class="p-8 md:p-12">
+
+            <!-- Slide 1: Title -->
+            <div class="slide active">
+                <header class="text-center">
+                    <!-- Increased font sizes -->
+                    <h1 class="text-6xl font-bold text-white">Data Structures & Algorithms in C#</h1>
+                    <h2 class="text-4xl font-semibold text-cyan-400 mt-4">Week 1, Session 1: Intro to Arrays & Big O Notation</h2>
+                </header>
+            </div>
+
+            <!-- Slide 2: The Initial Task -->
+            <div class="slide">
+                <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">1. Pre-Activity</h3>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 text-lg">
+                        <h4 class="text-2xl font-semibold text-white mb-3">The Problem</h4>
+                        <p class="leading-relaxed">The initial task is to write a function that iterates through a collection of strings and stops when it finds a specific target string. This problem necessitates a choice of data structure for storing the collection. The most fundamental data structure for this purpose is the <strong class="font-bold">Array</strong>.</p>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Slide 3: Understanding the Array -->
+            <div class="slide">
+                 <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">Understanding the Array</h3>
+                    <div class="mt-8 text-lg">
+                        <p class="leading-relaxed mb-4">An array can be conceptualized as a numbered egg carton. It has three distinct properties:</p>
+                        <ul class="list-disc list-inside space-y-3 leading-relaxed bg-gray-800 p-6 rounded-xl border border-gray-700">
+                            <li>It has a <strong class="text-cyan-400 font-bold">fixed number of slots</strong>.</li>
+                            <li>Each slot holds the <strong class="text-cyan-400 font-bold">same type of item</strong> (e.g., all integers, or all strings).</li>
+                            <li>Each slot is accessible by its number, or <strong class="text-cyan-400 font-bold">index</strong>, which starts at 0.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Slide 4: Array Operations - Access -->
+            <div class="slide">
+                 <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">Array Operations: Access by Index</h3>
+                    <div>
+                        <h5 class="text-2xl font-semibold text-cyan-400">Access by Index - O(1)</h5>
+                        <p class="mt-2 mb-4 text-lg">Retrieving an element at a known index.</p>
+                        <pre class="bg-gray-900 p-4 rounded-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-type">int</span>[] grades = { <span class="code-number">95</span>, <span class="code-number">88</span>, <span class="code-number">76</span>, <span class="code-number">100</span>, <span class="code-number">92</span> };
+<span class="code-type">int</span> thirdGrade = grades[<span class="code-number">2</span>]; <span class="code-comment">// This is O(1)</span></code></pre>
+                        <p class="mt-4"><strong class="font-bold text-white">Why it's O(1):</strong> An array is a contiguous block of memory. The computer knows the memory address of the start of the array and the size of each element. To get an element at a given index, it performs a simple calculation: `(start_address) + (index * element_size)` and jumps directly to that memory location. The time is constant, regardless of the element's position. This is <strong class="font-bold">Constant Time</strong>.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Slide 5: Array Operations - Search -->
+            <div class="slide">
+                 <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">Array Operations: Search</h3>
+                    <div>
+                        <h5 class="text-2xl font-semibold text-cyan-400">Search for an Element - O(n)</h5>
+                         <p class="mt-2 mb-4 text-lg">Finding an element within the array.</p>
+                         <pre class="bg-gray-900 p-4 rounded-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-keyword">for</span> (<span class="code-type">int</span> i = <span class="code-number">0</span>; i &lt; grades.Length; i++)
+{
+    <span class="code-keyword">if</span> (grades[i] == <span class="code-number">100</span>) { <span class="code-comment">// Found it!</span> }
+}</code></pre>
+                        <p class="mt-4"><strong class="font-bold text-white">Why it's O(n):</strong> In the worst-case scenario, every element must be checked to find the target. The number of operations is directly proportional to `n`, the number of elements. This is <strong class="font-bold">Linear Time</strong>.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Slide 6: Array Operations - Insertion/Deletion -->
+            <div class="slide">
+                 <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">Array Operations: Insertion & Deletion</h3>
+                     <div>
+                        <h5 class="text-2xl font-semibold text-cyan-400">Insertion & Deletion - O(n)</h5>
+                        <p class="mt-2 mb-4 text-lg">Adding or removing an element from the array.</p>
+                         <pre class="bg-gray-900 p-4 rounded-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-comment">// To "delete" 76 (at index 2) from our grades array...</span>
+<span class="code-type">int</span>[] newGrades = <span class="code-keyword">new</span> <span class="code-type">int</span>[grades.Length - <span class="code-number">1</span>];
+<span class="code-comment">// Copy elements before index 2</span>
+<span class="code-keyword">for</span>(<span class="code-type">int</span> i = <span class="code-number">0</span>; i &lt; <span class="code-number">2</span>; i++) { newGrades[i] = grades[i]; }
+<span class="code-comment">// Copy elements after index 2, shifting their index down by one</span>
+<span class="code-keyword">for</span>(<span class="code-type">int</span> i = <span class="code-number">3</span>; i &lt; grades.Length; i++) { newGrades[i - <span class="code-number">1</span>] = grades[i]; }</code></pre>
+                        <p class="mt-4"><strong class="font-bold text-white">Why it's O(n):</strong> To insert or delete an element, all subsequent elements must be shifted. In the worst case (the first element), all `n` elements are touched. This operation's cost scales linearly with the size of the array, making it <strong class="font-bold">Linear Time</strong>.</p>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Slide 7: Big O Notation & Examples (Merged) -->
+            <div class="slide">
+                <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">2. Big O Notation & Examples</h3>
+                    <p class="leading-relaxed mb-6 text-lg">Big O Notation is the standard for formalizing performance analysis. It measures the performance or complexity of an algorithm, not in seconds, but by the <strong class="text-cyan-400 font-bold">growth rate</strong> of its operations as the input size (`n`) increases. Analysis is typically performed on the worst-case scenario.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="p-4 bg-gray-900 rounded-t-lg text-lg"><strong class="text-cyan-400 font-bold">O(1) — Constant Time:</strong> Takes the same amount of time regardless of input size.</p>
+                            <blockquote class="text-gray-400 italic px-4 py-2 border-l-4 border-gray-600">When your calculation is not dependent on the input size, it is a constant time complexity.</blockquote>
+                            <pre class="bg-gray-900 p-3 rounded-b-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-comment">// This function is O(1) because it performs one operation.</span>
+<span class="code-keyword">public void</span> PrintFirstElement(<span class="code-type">int</span>[] numbers) {
+    Console.WriteLine(numbers[<span class="code-number">0</span>]);
+}</code></pre>
+                        </div>
+                         <div>
+                            <p class="p-4 bg-gray-900 rounded-t-lg text-lg"><strong class="text-cyan-400 font-bold">O(log n) — Logarithmic Time:</strong> Runtime grows very slowly as the problem size is halved with each step.</p>
+                             <blockquote class="text-gray-400 italic px-4 py-2 border-l-4 border-gray-600">When the input size is reduced by half with each step (e.g., in recursion or iteration), it is a logarithmic time complexity.</blockquote>
+                             <div class="bg-gray-900 p-3 rounded-b-lg text-base">
+                                <p class="italic text-gray-400">A code example for O(log n) will be provided in a future session when we cover Binary Search.</p>
+                            </div>
+                        </div>
+                         <div>
+                            <p class="p-4 bg-gray-900 rounded-t-lg text-lg"><strong class="text-cyan-400 font-bold">O(n) — Linear Time:</strong> Runtime grows in direct proportion to input size.</p>
+                            <blockquote class="text-gray-400 italic px-4 py-2 border-l-4 border-gray-600">When you have a single loop within your algorithm, it is linear time complexity.</blockquote>
+                            <pre class="bg-gray-900 p-3 rounded-b-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-comment">// This function is O(n) because the loop runs 'n' times.</span>
+<span class="code-keyword">public void</span> PrintAllElements(<span class="code-type">int</span>[] numbers) {
+    <span class="code-keyword">foreach</span> (<span class="code-type">int</span> number <span class="code-keyword">in</span> numbers) {
+        Console.WriteLine(number);
+    }
+}</code></pre>
+                        </div>
+                         <div>
+                            <p class="p-4 bg-gray-900 rounded-t-lg text-lg"><strong class="text-cyan-400 font-bold">O(n²) — Quadratic Time:</strong> Runtime grows by the square of the input size.</p>
+                            <blockquote class="text-gray-400 italic px-4 py-2 border-l-4 border-gray-600">When you have nested loops within your algorithm, it is quadratic time complexity.</blockquote>
+                            <pre class="bg-gray-900 p-3 rounded-b-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-comment">// This function is O(n²) due to the nested loop.</span>
+<span class="code-keyword">public void</span> PrintAllPairs(<span class="code-type">int</span>[] numbers) {
+    <span class="code-keyword">foreach</span> (<span class="code-type">int</span> num1 <span class="code-keyword">in</span> numbers) {
+        <span class="code-keyword">foreach</span> (<span class="code-type">int</span> num2 <span class="code-keyword">in</span> numbers) {
+            Console.WriteLine($<span class="code-string">"{num1}, {num2}"</span>);
+        }
+    }
+}</code></pre>
+                        </div>
+                        <div>
+                            <p class="p-4 bg-gray-900 rounded-t-lg text-lg"><strong class="text-cyan-400 font-bold">O(2ⁿ) — Exponential Time:</strong> Runtime doubles with each addition to the input.</p>
+                             <blockquote class="text-gray-400 italic px-4 py-2 border-l-4 border-gray-600">When the growth rate doubles with each addition to the input, it is exponential time complexity.</blockquote>
+                             <div class="bg-gray-900 p-3 rounded-b-lg text-base">
+                                <p class="italic text-gray-400">Code examples for this will be covered in advanced sessions on recursion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Slide 8: Visualizing Complexity -->
+            <div class="slide">
+                <section class="text-center">
+                    <h3 class="text-4xl font-bold text-white mb-6">Visualizing Complexity Growth</h3>
+                    <!-- Replaced dropbox link with a stable wikimedia link -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Comparison_of_computational_complexity.svg/1200px-Comparison_of_computational_complexity.svg.png" alt="Graph comparing various Big O complexity growth rates" class="rounded-lg inline-block w-full max-w-3xl bg-white p-2">
+                </section>
+            </div>
+            
+            <!-- Slide 9: Interpreting the Graph -->
+            <div class="slide">
+                <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">Interpreting the Graph</h3>
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 text-lg">
+                        <ul class="list-none space-y-4">
+                            <li><span class="font-bold text-green-400">Excellent (O(1), O(log n)):</span> Extremely scalable. Remain fast even with massive inputs.</li>
+                            <li><span class="font-bold text-cyan-400">Good (O(n)):</span> Acceptable and common. Performance degrades gracefully and predictably.</li>
+                            <li><span class="font-bold text-yellow-400">Fair (O(n log n)):</span> Very efficient. The hallmark of effective sorting algorithms.</li>
+                            <li><span class="font-bold text-orange-400">Bad (O(n²)):</span> Performance degrades rapidly. A red flag for large-scale data.</li>
+                            <li><span class="font-bold text-red-500">Horrible (O(2ⁿ), O(n!)):</span> Not scalable. Only practical for trivial problem sizes.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-2xl font-semibold text-white mb-3">Rules for Big O Calculation</h4>
+                        <ul class="list-disc list-inside space-y-3 text-lg">
+                            <li><strong class="text-cyan-400 font-bold">Drop Constants:</strong> `O(2n)` becomes `O(n)`.</li>
+                            <li><strong class="text-cyan-400 font-bold">Drop Non-Dominant Terms:</strong> `O(n² + n)` becomes `O(n²)`.</li>
+                            <li><strong class="text-cyan-400 font-bold">Always Assume the Worst Case.</strong></li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            
+             <!-- Slide 10: Interactive Quiz -->
+            <div class="slide">
+                 <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">Knowledge Check: Interactive Quiz</h3>
+                    <div class="space-y-4 text-lg">
+                        <details>
+                            <summary>Question 1: What is the Big O of accessing the 50th element of an array?</summary>
+                            <div><p><strong class="text-cyan-400 font-bold">Answer: O(1) - Constant Time.</strong> Accessing any element by its specific index is always O(1).</p></div>
+                        </details>
+                        <details>
+                            <summary>Question 2: What is the primary performance *disadvantage* of a plain C# array?</summary>
+                            <div><p><strong class="text-cyan-400 font-bold">Answer: Its fixed size makes insertion and deletion very expensive (O(n)).</strong></p></div>
+                        </details>
+                        <details>
+                            <summary>Question 3: If a function has two separate, non-nested `for` loops, what is its complexity?</summary>
+                            <div><p><strong class="text-cyan-400 font-bold">Answer: O(n).</strong> The complexity would be O(n + n), which simplifies to O(n) after dropping constants.</p></div>
+                        </details>
+                         <details>
+                            <summary>Question 4: A code snippet contains one loop nested inside another. What is the likely time complexity?</summary>
+                            <div><p><strong class="text-cyan-400 font-bold">Answer: O(n²).</strong> A nested loop is the classic sign of quadratic complexity.</p></div>
+                        </details>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Slide 11: Post-Activity Problem -->
+            <div class="slide">
+                 <section>
+                    <h3 class="text-4xl font-bold text-white mb-6">3. Post-Activity: The Security Log</h3>
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 text-lg">
+                        <p class="leading-relaxed"><strong class="text-cyan-400 font-bold">Scenario:</strong> Analyze a security access log, represented as an array of employee IDs, by writing and analyzing three functions.</p>
+                        <pre class="bg-gray-800 mt-4 p-4 rounded-lg overflow-x-auto text-base"><code class="language-csharp"><span class="code-type">int</span>[] accessLogIds = { <span class="code-number">201</span>, <span class="code-number">305</span>, <span class="code-number">410</span>, <span class="code-number">551</span>, <span class="code-number">622</span>, <span class="code-number">305</span>, <span class="code-number">871</span> };</code></pre>
+                        <ul class="list-disc list-inside mt-4 space-y-3">
+                           <li>Write a function to get the middle ID.</li>
+                           <li>Write a function to detect duplicate IDs.</li>
+                           <li>Write a function to announce all IDs.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+           
+        </div>
+
+        <!-- Navigation -->
+        <footer class="bg-gray-900 p-4 flex justify-between items-center border-t border-gray-700">
+            <span id="slide-counter" class="text-sm text-gray-400"></span>
+            <div class="space-x-2">
+                <button id="prev-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    Previous
+                </button>
+                <button id="next-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-4 rounded-lg transition disabled:opacity-50">
+                    Next
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                
+                // Update button states
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === slides.length - 1;
+                
+                // Update counter
+                slideCounter.textContent = `Slide ${index + 1} of ${slides.length}`;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+            
+            // Initial setup
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
+
